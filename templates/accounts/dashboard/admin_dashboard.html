@@ -1,0 +1,96 @@
+{% extends 'accounts/dashboard/dashboard_base.html' %}
+
+{% block dashboard_content %}
+<h2 class="mb-1">Admin Dashboard</h2>
+
+<div class="row g-3">
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <a href="{% url 'product_list' %}" style="text-decoration:none; color:inherit;">
+        <div class="card p-3 shadow-sm">
+            <h5>Total Products</h5>
+            <h3 class="mt-2">{{ total_products }}</h3>
+        </div>
+    </a>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card p-3 shadow-sm">
+            <h5>Total Stock</h5>
+            <h3 class="mt-2">{{ total_stock }}</h3>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card p-3 shadow-sm">
+            <h5>Pending Movements</h5>
+            <h3 class="mt-2">{{ pending_movements }}</h3>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <a href="{% url 'movement_history' %}" style="text-decoration:none; color:inherit;">
+        <div class="card p-3 shadow-sm">
+            <h5>Today's Movements</h5>
+            <h3 class="mt-2">{{ todays_movements }}</h3>
+        </div>
+    </a>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <a href="{% url 'inventory_list' %}" style="text-decoration:none; color:inherit;">
+        <div class="card p-3 shadow-sm border-danger bg-light">
+            <h5>Low Stock Alerts</h5>
+            <h3 class="text-danger">{{ low_stock_count }}</h3>
+        </div>
+    </a>
+    </div>
+
+</div>
+
+<hr class="my-4">
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h4 class="mb-3">Manage Minimum Stock Level</h4>
+        
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm align-middle">
+                <thead class="table-dark">
+        <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th style="width: 160px;">Current Min Stock</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.sku }}</td>
+            <td class="width:160px; white-space: nowrap;">
+                <form method="post" class="d-inline-flex align-items-center gap-1">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <input type="number"
+                           name="min_stock_level"
+                           value="{{ product.min_stock_level }}"
+                           class="form-control form-control-sm"
+                           style="width: 70px"
+                           min="0">
+                    <button class="btn btn-success btn-sm">Save</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+
+
+<a href="/movements/history/" class="btn btn-dark mt-3">Movement History</a>
+
+{% endblock %}
+  

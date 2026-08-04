@@ -1,0 +1,52 @@
+{% extends 'accounts/dashboard/dashboard_base.html' %}
+{% comment %} {% extends 'base.html' %} {% endcomment %}
+
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Product List</h2>
+
+    {% if user.groups.first.name == "Admin" or user.groups.first.name == "Manager" %}
+    <a href="/products/add/" class="btn btn-primary mb-3">Add Product</a>
+    {% endif %}
+
+
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Created At</th>
+                <th>Actions</th>   
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.sku }}</td>
+                <td>{{ p.category }}</td>
+                <td>{{ p.price }}</td>
+                <td>{{ p.created_at }}</td>
+
+                <td>
+                    {% if user.groups.first.name == "Admin" or user.groups.first.name == "Manager" %}
+                    <div class="btn-group btn-group-sm">
+                    <a href="/products/edit/{{ p.id }}/" class="btn btn-warning">Edit</a>
+                    <a href="/products/delete/{{ p.id }}/" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                    </div>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>    
+</div>
+{% endblock %}
+

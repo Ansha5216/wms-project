@@ -1,0 +1,39 @@
+{% extends 'accounts/dashboard/dashboard_base.html' %}
+
+{% block dashboard_content %}
+<h3>Manage Users</h3>
+<a href="/add-user/" class="btn btn-primary mb-3">Add User</a>
+
+<div class="table-responsive">
+<table class="table table-bordered">
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.groups.first.name }}</td>
+
+            <td>
+                <a href="/edit-user/{{ u.id }}/" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/delete-user/{{ u.id }}/" class="btn btn-danger btn-sm">Delete</a>
+                <a href="{% url 'reset_password' u.id %}"class="btn btn-sm btn-secondary">Reset Password</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</table>
+</div>
+{% endblock %}

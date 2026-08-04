@@ -1,0 +1,25 @@
+{% extends 'accounts/dashboard/dashboard_base.html' %}
+
+{% block dashboard_content %}
+<h3>Edit User</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Username</label>
+    <input name="username" class="form-control" value="{{ u.username }}">
+
+    <label>Email</label>
+    <input name="email" type="email" class="form-control" value="{{ u.email }}">
+
+    <label>Role</label>
+    <select name="role" class="form-control">
+        <option {% if u.groups.first.name == "Admin" %}selected{% endif %}>Admin</option>
+        <option {% if u.groups.first.name == "Manager" %}selected{% endif %}>Manager</option>
+        <option {% if u.groups.first.name == "Staff" %}selected{% endif %}>Staff</option>
+        <option {% if u.groups.first.name == "Auditor" %}selected{% endif %}>Auditor</option>
+    </select>
+
+    <button class="btn btn-success mt-3">Save Changes</button>
+</form>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Pending Stock Movement Requests</h2>
+
+<div class="table-responsive">    
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Party Name</th>
+                <th>Amount</th>
+                <th>Requested By</th>
+                <th>Requested At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for m in movements %}
+            <tr>
+                <td>{{ m.product.name }}</td>
+                <td>{{ m.get_movement_type_display }}</td>
+                <td>{{ m.quantity }}</td>
+                <td>{{ m.party_name }}</td>
+                <td>₹ {{ m.amount }}</td>
+                <td>{{ m.requested_by.username }}</td>
+                <td>{{ m.created_at }}</td>
+                <td>
+                    <a href="/movements/approve/{{ m.id }}/" class="btn btn-success btn-sm">Approve</a>
+
+                    <a href="/movements/reject/{{ m.id }}/" class="btn btn-danger btn-sm"onclick="return confirm('Are you sure?')">Reject</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No pending requests</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</div>
+{% endblock %}

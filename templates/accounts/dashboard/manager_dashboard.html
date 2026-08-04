@@ -1,0 +1,57 @@
+{% extends 'accounts/dashboard/dashboard_base.html' %}
+
+{% block dashboard_content %}
+<h2 class="mb-4">Manager Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <a href="{% url 'product_list' %}" style="text-decoration:none; color:inherit;">
+        <div class="card p-3 shadow-sm">
+            <h5>Total Products</h5>
+            <h3>{{ total_products }}</h3>
+        </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h5>Total Stock</h5>
+            <h3>{{ total_stock }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm">
+            <h5>Pending Movements</h5>
+            <h3>{{ pending_movements }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <a href="{% url 'movement_history' %}" style="text-decoration:none; color:inherit;">
+        <div class="card p-3 shadow-sm">
+            <h5>Today's Movements</h5>
+            <h3>{{ todays_movements }}</h3>
+        </div>
+        </a>
+    </div>
+
+        <div class="col-md-3">
+        <a href="{% url 'inventory_list' %}" style="text-decoration:none; color:inherit;">
+        <div class="card p-3 shadow-sm border-danger">
+            <h5>Low Stock Alerts</h5>
+            <h3 class="text-danger">{{ low_stock_count }}</h3>
+        </div>
+        </a>
+    </div>
+</div>
+
+<div class="card p-3 shadow-sm">
+    <h5>Pending Approvals</h5>
+    <p>See stock movement requests submitted by staff.</p>
+    <a href="/movements/pending/" class="btn btn-warning mt-2">View Pending Movements</a>
+</div>
+
+<a href="/movements/history/" class="btn btn-secondary mt-3">Movement History</a>
+
+{% endblock %}

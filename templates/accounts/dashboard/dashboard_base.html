@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- <div class="d-flex"> -->
+
+<!-- Responsive Sidebar -->
+<div class="sidebar bg-dark text-white p-3" id="sidebar">
+{% comment %} style="min-height: calc(100vh - 70px); width: 250px; margin-top: 70px;"> {% endcomment %}
+
+
+{% comment %} <div class="sidebar bg-dark text-white p-3" id="sidebar" style="min-height: 100vh; width: 250px;"> {% endcomment %}
+    <h5 class="fw-bold text-uppercase">WMS System</h5>
+
+    <hr>
+
+    <ul class="nav flex-column">
+
+        <!-- Dashboard -->
+        <li class="nav-item mb-2">
+            <a href="/{{ user.groups.first.name|lower }}_dashboard/" class="nav-link text-white">
+                Dashboard
+            </a>
+        </li>
+
+        <!-- Products (Admin + Manager only) -->
+        {% if user.groups.first.name == "Admin" or user.groups.first.name == "Manager" %}
+        <li class="nav-item mb-2">
+            <a href="/products/" class="nav-link text-white">Products</a>
+        </li>
+        {% endif %}
+
+        <!-- Inventory (Admin + Manager only) -->
+        {% if user.groups.first.name == "Admin" or user.groups.first.name == "Manager" %}
+        <li class="nav-item mb-2">
+            <a href="/inventory/" class="nav-link text-white">Inventory</a>
+        </li>
+        {% endif %}
+
+        <!-- Stock Movements (ALL ROLES) -->
+        <li class="nav-item mb-2">
+            <a href="/movements/history/" class="nav-link text-white">Stock Movements</a>
+        </li>
+
+        {% if user.groups.first.name in "Admin Manager Auditor" %}
+        <li class="nav-item mb-2">
+            <a href="/movements/reports/" class="nav-link text-white">Reports</a>
+        </li>
+        {% endif %}
+
+        <!-- Manage Users (Admin Only) -->
+        {% if user.groups.first.name == "Admin" %}
+        <li class="nav-item mb-2">
+            <a href="/manage-users/" class="nav-link text-white">Manage Users</a>
+        </li>
+
+        
+
+        {% endif %}
+
+
+    </ul>
+</div>
+
+
+
+
+    <!-- MAIN CONTENT -->
+    {% comment %} <div class="p-4" style="width: 100%;"> {% endcomment %}
+    <div class="content p-4" id="content">
+
+        {% if user.is_authenticated %}
+        <div class="mb-3">
+        <h5 class="fw-semibold">
+            Welcome, <span class="text-primary">{{ user.username }}</span>
+        </h5>
+        </div>
+        {% endif %}
+
+ 
+        {% block dashboard_content %}{% endblock %}
+    </div>
+
+</div>
+{% endblock %}
+
+
+
+
+
+
+ {% comment %} {% extends 'base.html' %}
+
+{% block content %}
+<div>
+
+    <!-- SIDEBAR -->
+    <!-- <div id="sidebar" class="bg-dark text-white p-3 d-none d-md-block" -->
+    <div id="sidebar" class="bg-light text-dark p-3 d-none d-md-block"></div>
+         style="width: 250px; min-height: calc(100vh - 90px);">
+        <h4>WMS System</h4>
+        <hr>
+
+        <ul class="nav flex-column">
+
+            <li class="nav-item mb-2">
+                <a href="/{{ user.groups.first.name|lower }}_dashboard/" class="nav-link text-white">
+                    Dashboard
+                </a>
+            </li>
+
+            {% if user.groups.first.name in "Admin Manager" %}
+            <li class="nav-item mb-2">
+                <a href="/products/" class="nav-link text-white">Products</a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a href="/inventory/" class="nav-link text-white">Inventory</a>
+            </li>
+            {% endif %}
+
+            <li class="nav-item mb-2">
+                <a href="/movements/history/" class="nav-link text-white">Stock Movements</a>
+            </li>
+
+            {% if user.groups.first.name == "Admin" %}
+            <li class="nav-item mb-2">
+                <a href="/manage-users/" class="nav-link text-white">Manage Users</a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="flex-grow-1 p-4">
+
+        <!-- MOBILE SIDEBAR BUTTON -->
+        <button class="btn btn-dark d-md-none mb-3" onclick="toggleSidebar()">
+            ☰ Menu
+        </button>
+
+        <h5 class="mb-3">
+            Welcome, <span class="text-primary">{{ user.username }}</span>
+        </h5>
+
+        {% block dashboard_content %}{% endblock %}
+    </div>
+
+</div>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("d-none");
+}
+</script>
+{% endblock %} {% endcomment %}

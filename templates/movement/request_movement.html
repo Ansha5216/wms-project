@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Request Stock Movement</h2>
+
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Select Product</label>
+            <select name="product" class="form-control" required>
+                {% for p in products %}
+                <option value="{{ p.id }}">{{ p.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Movement Type</label>
+            <select name="movement_type" class="form-control" required>
+                <option value="IN">Stock IN</option>
+                <option value="OUT">Stock OUT</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input type="number" name="quantity" class="form-control" required min="1">
+        </div>
+
+        <div class="mb-3">
+            <label>Party Name (Supplier / Customer)</label>
+            <input type="text" name="party_name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Invoice Number (optional)</label>
+            <input type="text" name="invoice_number" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Amount</label>
+            <input type="number" name="amount" class="form-control" required min="0">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Note (Optional)</label>
+            <textarea name="note" class="form-control"></textarea>
+        </div>
+
+        <button class="btn btn-primary">Submit Request</button>
+    </form>
+</div>
+{% endblock %}

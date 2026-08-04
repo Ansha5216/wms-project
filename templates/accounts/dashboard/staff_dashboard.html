@@ -1,0 +1,14 @@
+{% extends 'accounts/dashboard/dashboard_base.html' %}
+
+{% block dashboard_content %}
+<h2 class="mb-4">Staff Dashboard</h2>
+
+<div class="card p-3 shadow-sm">
+   <h5>Stock Movement</h5>
+    <p>Need to move stock? Create a request.</p>
+    <a href="/movements/request/" class="btn btn-primary mt-2">Request Movement</a>
+</div>
+
+<a href="/movements/history/" class="btn btn-primary mt-3">My Movement History</a>
+
+{% endblock %}

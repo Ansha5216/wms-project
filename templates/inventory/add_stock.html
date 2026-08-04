@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Add Stock</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Select Product</label>
+            <select name="product" class="form-control" required>
+                {% for p in products %}
+                <option value="{{ p.id }}">{{ p.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Quantity to Add</label>
+            <input type="number" name="quantity" class="form-control" required>
+        </div>
+
+        <button class="btn btn-success">Add Stock</button>
+    </form>
+</div>
+{% endblock %}

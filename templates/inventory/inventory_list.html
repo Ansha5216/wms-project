@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Inventory</h2>
+
+    {% if user.groups.first.name == "Admin" or user.groups.first.name == "Manager" %}
+    <a href="/inventory/add/" class="btn btn-success mb-3">Add Stock</a>
+    <a href="/inventory/remove/" class="btn btn-danger mb-3">Remove Stock</a>
+    {% endif %}
+
+<div class="table-responsive">    
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Last Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in inventory %}
+            <tr {% if i.quantity < 5 %} class="table-danger" {% endif %}>
+
+                <td>{{ i.product.name }}</td>
+                <td>{{ i.quantity }}</td>
+                <td>{{ i.last_updated }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Reports</h2>
+    <p class="text-muted">Download warehouse reports or filter movement history.</p>
+
+    <div class="card p-4 shadow-sm">
+
+        <h5>Select Report Type</h5>
+        <form method="GET" action="">
+            <div class="mb-3">
+                <label class="form-label">Report</label>
+                <select class="form-select" name="report_type">
+                    <option value="">-- Select Report --</option>
+                    <option value="inventory" {% if report_type == "inventory" %}selected{% endif %}>Inventory Report</option>
+                    <option value="movements" {% if report_type == "movements" %}selected{% endif %}>Movement Report</option>
+
+                </select>
+            </div>
+
+            <h6>Date Range (optional)</h6>
+
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <label>Movement Type</label>
+                    <select name="movement_type" class="form-select">
+                        <option value="">All</option>
+                        <option value="IN" {% if request.GET.movement_type == "IN" %}selected{% endif %}>Stock IN</option>
+                        <option value="OUT" {% if request.GET.movement_type == "OUT" %}selected{% endif %}>Stock OUT</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label>From</label>
+                    <input type="date" name="start_date" class="form-control" value="{{ request.GET.start_date }}">
+                    {% comment %} <input type="date" name="start_date" class="form-control"> {% endcomment %}
+                </div>
+
+                <div class="col-md-6">
+                    <label>To</label>
+                    <input type="date" name="end_date" class="form-control" value="{{ request.GET.end_date }}">
+
+                    {% comment %} <input type="date" name="end_date" class="form-control"> {% endcomment %}
+                </div>
+          
+               <!-- <label>Movement Type</label>
+
+               <select name="movement_type" class="form-control">
+                    <option value="">All</option>
+                    <option value="IN">Stock IN</option>
+                    <option value="OUT">Stock OUT</option>
+                </select>  -->
+                
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">View Report</button>
+        </form>
+
+
+{% if report_type == "inventory" %}
+<h4 class="mt-4">Inventory Report</h4>
+<div class="table-responsive">
+    <a href="{% url 'download_inventory' %}" class="btn btn-success mb-3">Download Inventory CSV</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Last Updated</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in data %}
+        <tr>
+            <td>{{ i.product.name }}</td>
+            <td>{{ i.quantity }}</td>
+            <td>{{ i.last_updated }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endif %}
+
+{% if report_type == "movements" %}
+<h4 class="mt-4">Movement Report</h4>
+<div class="table-responsive">
+<a href="{% url 'download_movements' %}?start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}&movement_type={{ request.GET.movement_type }}"     
+   class="btn btn-success mb-3">
+   Download Movement CSV
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Type</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Requested By</th>
+            <th>Requested At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in data %}
+        <tr>
+            <td>{{ m.product.name }}</td>
+            <td>{{ m.movement_type }}</td>
+            <td>{{ m.quantity }}</td>
+            <td>{{ m.status }}</td>
+            <td>{{ m.requested_by }}</td>
+            <td>{{ m.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endif %}
+
+
+
+    </div>
+
+</div>
+{% endblock %}

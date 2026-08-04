@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Movement History</h2>
+    <p class="text-muted">All stock movements with status</p>
+
+<div class="table-responsive">    
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Party Name</th>
+                <th>Amount</th>
+                <!-- <th>Requested By</th> -->
+                {# Requested By sirf Staff ke liye hide #}
+                {% if not is_staff %}
+                    <th>Requested By</th>
+                {% endif %}                 
+                <th>Status</th>
+                <th>Approved By</th>
+                <th>Requested At</th>
+                <th>Approved At</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for m in movements %}
+            <tr>
+                <td>{{ m.product.name }}</td>
+                <td>{{ m.movement_type }}</td>
+                <td>{{ m.quantity }}</td>
+                <td>{{ m.party_name|default:"—" }}</td>
+                <td>₹ {{ m.amount|default:"0" }}</td>
+                <!-- <td>{{ m.requested_by.username }}</td> -->
+                <!-- <td>{{ m.created_by }}</td> -->
+                {% if not is_staff %}
+                    <td>{{ m.requested_by.username }}</td>
+                {% endif %}
+                <td>{{ m.status }}</td>
+                <td>{{ m.approved_by }}</td>
+                <td>{{ m.created_at }}</td>
+                <td>{{ m.approved_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</div>
+{% endblock %}

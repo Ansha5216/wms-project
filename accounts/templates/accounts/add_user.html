@@ -1,0 +1,40 @@
+{% extends 'accounts/dashboard/dashboard_base.html' %}
+
+{% block dashboard_content %}
+<h3>Add New User</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <label>Username</label>
+    <input name="username" class="form-control" required>
+
+    <label>Email</label>
+    <input name="email" type="email" class="form-control" required>
+
+    <label>Role</label>
+    <select name="role" class="form-control">
+        <option value="Admin">Admin</option>
+        <option value="Manager">Manager</option>
+        <option value="Staff">Staff</option>
+        <option value="Auditor">Auditor</option>
+    </select>
+
+    <label>Password</label>
+    <input type="password" name="password" class="form-control mb-2"
+       placeholder="Password" required>
+
+    <label>Confirm Password</label>    
+    <input type="password" name="confirm_password" class="form-control mb-2"
+       placeholder="Confirm Password" required>
+
+
+    <button class="btn btn-success mt-3">Create User</button>
+</form>
+{% endblock %}
