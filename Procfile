@@ -1,0 +1,1 @@
+web: gunicorn wms_1.wsgi:application
